@@ -1,0 +1,16 @@
+# Build directories
+/build/
+/cmake-build-*/
+
+# CLion local settings
+/.idea/
+
+# CMake local presets
+/CMakeUserPresets.json
+
+# Compilation database generated in the project root
+/compile_commands.json
+
+# System files
+.DS_Store
+Thumbs.db
