@@ -204,7 +204,7 @@ void TestPosition() {
         "Position holds RoadPosition"
         );
 
-    const auto road = std::get<RoadPosition>(second);
+    const auto& road = std::get<RoadPosition>(second);
 
     Check(road.GetRoadId() == RoadId{3}, "RoadPosition roadId matches");
     Check(road.GetFraction() == 0.4, "RoadPosition fraction matches");
@@ -239,6 +239,18 @@ void TestInvalidIntersection() {
 void TestInvalidRoadPosition() {
     constexpr double infinity = std::numeric_limits<double>::infinity();
     constexpr double nan = std::numeric_limits<double>::quiet_NaN();
+
+    CheckInvalidRoadPosition(
+    0.0,
+    RoadPositionError::InvalidFraction,
+    "Zero fraction"
+);
+
+CheckInvalidRoadPosition(
+    1.0,
+    RoadPositionError::InvalidFraction,
+    "Fraction equals one"
+);
 
     CheckInvalidRoadPosition(
         -0.1,
