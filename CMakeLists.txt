@@ -39,36 +39,35 @@ endif()
 
 include(CTest)
 
-if(BUILD_TESTING)
+function(acs_add_test target name source)
+    add_executable(${target} ${source})
 
-    add_executable(domain_tests
-            tests/domain/DomainTests.cpp
-    )
-
-    target_include_directories(domain_tests PRIVATE
+    target_include_directories(${target} PRIVATE
             ${PROJECT_SOURCE_DIR}/include
     )
 
-    target_compile_options(domain_tests PRIVATE
+    target_compile_options(${target} PRIVATE
             -Wall
             -Wextra
             -Wpedantic
     )
 
     if(ENABLE_SANITIZERS)
-
-        target_compile_options(domain_tests PRIVATE
+        target_compile_options(${target} PRIVATE
                 -fsanitize=address,undefined
                 -fno-omit-frame-pointer
                 -fno-sanitize-recover=all
         )
 
-        target_link_options(domain_tests PRIVATE
+        target_link_options(${target} PRIVATE
                 -fsanitize=address,undefined
         )
-
     endif()
 
-    add_test(NAME DomainTests COMMAND domain_tests)
+    add_test(NAME ${name} COMMAND ${target})
+endfunction()
 
+if(BUILD_TESTING)
+    acs_add_test(domain_tests DomainTests tests/domain/DomainTests.cpp)
+    acs_add_test(dynamic_array_tests DynamicArrayTests tests/containers/DynamicArrayTests.cpp)
 endif()
