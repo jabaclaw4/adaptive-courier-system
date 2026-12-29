@@ -19,7 +19,7 @@ namespace acs::containers {
         std::size_t size = 0;
         std::size_t capacity = 0;
 
-        static T* Allocate(std::size_t count) {
+        static T* Allocate(std::size_t count) {//фабричная функция
             if (count > std::numeric_limits<std::size_t>::max() / sizeof (T)) {
                 throw std::bad_array_new_length{};
             }
